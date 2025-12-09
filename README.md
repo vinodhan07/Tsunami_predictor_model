@@ -1,127 +1,49 @@
-# 🌊 Tsunami Prediction Using 10 Machine Learning Models
+# Diabetic Status Prediction Model
 
-## 📘 Overview
-This project aims to predict the likelihood of a **tsunami occurrence** following an earthquake using **ten different machine learning models**. The models are trained and evaluated on a dataset containing various seismic and geographical features related to earthquakes.
+## 📌 Project Overview
+This project involves building, tuning, and evaluating a **Logistic Regression** classification model to predict the likelihood of diabetes in patients. The workflow includes data cleaning, extensive preprocessing, hyperparameter tuning, and performance evaluation.
 
-By comparing multiple algorithms, the project identifies the best-performing model and saves it as `best_model.pkl` for deployment or future use.
+## 📂 Files in Repository
+* `Diabetic Model.ipynb`: The main Jupyter Notebook containing the code for data processing, modeling, and evaluation.
+* `diabetes.csv`: The dataset used for training and testing.
+* `logistic_regression_model.joblib`: (Generated output) The saved trained model file.
 
----
+## 📊 Dataset Details
+The dataset (`diabetes.csv`) contains health metrics for various individuals.
+* **Target Variable:** Derived from `glyhb` (Glycosylated Hemoglobin).
+    * **1 (Diabetic):** `glyhb` ≥ 6.5
+    * **0 (Non-Diabetic):** `glyhb` < 6.5
+* **Features:** Cholesterol, HDL, Age, Gender, Height, Weight, Body Frame, Blood Pressure, Waist/Hip measurements.
 
-## 🧠 Machine Learning Models Used
-The notebook implements and compares the following models:
+## ⚙️ Methodology
 
-1. Logistic Regression
-2. Decision Tree Classifier
-3. Random Forest Classifier
-4. Gradient Boosting Classifier
-5. XGBoost Classifier
-6. LightGBM Classifier
-7. Support Vector Machine (SVM)
-8. K-Nearest Neighbors (KNN)
-9. Naive Bayes
-10. Neural Network (MLP Classifier)
+### 1. Data Preprocessing
+* **Cleaning:** Removed `id` (non-predictive) and columns with >60% missing values (`bp.2s`, `bp.2d`).
+* **Imputation:**
+    * Numerical columns imputed with the **Median**.
+    * Categorical columns (`frame`) imputed with the **Mode**.
+* **Encoding:** One-Hot Encoding applied to `location`, `gender`, and `frame`.
+* **Scaling:** Numerical features standardized using `StandardScaler`.
 
----
+### 2. Model Training
+* **Algorithm:** Logistic Regression.
+* **Tuning:** Grid Search Cross-Validation (`GridSearchCV`) was used to find the best hyperparameters.
+    * **Best Parameters:** `C = 0.1`, `penalty = 'l1'`, `solver = 'liblinear'`.
 
-## 📂 Project Structure
-```
-├── tsunami-prediction-with-10-ml-models.ipynb  # Main notebook with all code and results
-├── earthquake_data_tsunami.csv                  # Dataset used for training and testing
-├── best_model.pkl                               # Saved best-performing ML model
-├── README.md                                    # Project documentation (this file)
-```
+## 📈 Results
+The model was evaluated on a held-out test set (20% of data):
 
----
+| Metric | Score |
+| :--- | :--- |
+| **ROC AUC** | **97.88%** |
+| **Accuracy** | **91.36%** |
+| **Precision** | 90.00% |
+| **Recall** | 60.00% |
 
-## 🧩 Dataset Information
-**File:** `earthquake_data_tsunami.csv`
+*The model exhibits excellent discrimination capability (High ROC AUC) and high precision, though it is conservative in predicting positive cases (lower Recall).*
 
-**Description:**
-The dataset contains earthquake-related features such as magnitude, depth, location, and tsunami occurrence (binary target).
-
-**Example Features:**
-- latitude
-- longitude
-- depth
-- magnitude
-- location_source
-- mag_type
-- alert
-- tsunami → *Target variable (1 = tsunami occurred, 0 = no tsunami)*
-
----
-
-## ⚙️ Requirements
-Install the following dependencies:
+## 🛠️ Prerequisites
+To run the notebook, ensure you have the following Python libraries installed:
 
 ```bash
-pip install numpy pandas scikit-learn xgboost lightgbm matplotlib seaborn joblib
-```
-
-Or install all dependencies using:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 🚀 How to Run the Project
-1. Clone this repository (or download files):
-   ```bash
-   git clone https://github.com/your-username/tsunami-prediction.git
-   cd tsunami-prediction
-   ```
-
-2. Open the Jupyter Notebook:
-   ```bash
-   jupyter notebook tsunami-prediction-with-10-ml-models.ipynb
-   ```
-
-3. Run all cells to:
-   - Load and preprocess the dataset
-   - Train 10 ML models
-   - Compare performance
-   - Save the best model
-
-4. Load the trained model (optional):
-   ```python
-   import joblib
-   model = joblib.load('best_model.pkl')
-   prediction = model.predict([[latitude, longitude, depth, magnitude]])
-   print("Predicted Tsunami:", prediction)
-   ```
-
----
-
-## 📊 Model Evaluation
-The notebook compares all models using:
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- ROC-AUC Score
-
-The best-performing model is saved as `best_model.pkl`.
-
----
-
-## 🏆 Results
-- **Best Model:** Random Forest / XGBoost (depending on notebook results)
-- **Accuracy:** ~90% (update this based on your actual notebook results)
-- The saved model can be directly used for real-time tsunami prediction tasks.
-
----
-
-## 📈 Future Improvements
-- Integrate live earthquake data from APIs (e.g., USGS)
-- Deploy as a web app using Flask or FastAPI
-- Add deep learning models for improved accuracy
-- Build a real-time alert system using the trained model
-
----
-
-## 👨‍💻 Author
-**Vinodhan**
-📧 vinovb21@gmail.com
-🔗 [GitHub Profile](https://github.com/vinodhan07)
+pip install pandas numpy seaborn matplotlib scikit-learn joblib"# Diabetic-Model" 
